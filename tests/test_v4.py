@@ -76,11 +76,11 @@ with sync_playwright() as pw:
  p.goto(URL+'mapy.html',wait_until='networkidle')
  p.locator('[data-map-view=plan]').click()
  assert p.locator('img[data-plan].plan').count()==10
- assert p.locator('#bedwars img').get_attribute('src').endswith('.png')
+ assert p.locator('#bedwars img[data-plan]').get_attribute('src').endswith('.png')
  p.locator('#bedwars [data-map-open]').click();assert p.locator('#map-dialog').is_visible()
  p.keyboard.press('Escape');assert not p.locator('#map-dialog').is_visible()
  p.locator('[data-map-view=render]').click()
- assert p.locator('#bedwars img').get_attribute('src').endswith('.webp')
+ assert p.locator('#bedwars img[data-plan]').get_attribute('src').endswith('.webp')
  p.goto(URL+'serwery.html',wait_until='networkidle')
  assert 'Brak opublikowanych' in p.locator('#server-empty-title').inner_text()
  assert p.get_by_role('button',name='Dodaj serwer').is_disabled()
