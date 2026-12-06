@@ -1,0 +1,29 @@
+name: MINEVORA V4 - website validation
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [v4-rebuild]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install browser test dependencies
+        run: |
+          python -m pip install playwright==1.51.0 lxml==5.3.1
+          python -m playwright install --with-deps chromium
+      - name: Validate website
+        run: |
+          node --check v4.js
+          python -u tests/test_v4.py
