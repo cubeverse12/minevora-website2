@@ -1,8 +1,6 @@
 "use strict";
 const games=[
  {name:"Pixel Dash",title:"PIXEL<br>DASH",file:"pixel-dash",pl:"Przygodowa platformówka 2.5D. Przemierzaj latające wyspy, odkrywaj niezwykłe krainy i pobijaj własne rekordy.",en:"A 2.5D adventure platformer. Traverse floating islands, discover extraordinary lands and beat your own records.",features:{pl:["Przygodowe krainy i modułowe wyspy","Pułapki, monety i ulepszenia","Rozgrywka endless runner"],en:["Adventure biomes and modular islands","Traps, coins and upgrades","Endless runner gameplay"]}},
- {name:"Wolfbound",title:"WOLFBOUND",file:"wolfbound",pl:"High Fantasy Action RPG. Wyrusz jako wygnany wilczy król, odkrywaj dzikie krainy i odzyskaj utracone królestwo.",en:"High fantasy action RPG. Set out as an exiled wolf king, explore wild lands and reclaim your lost kingdom.",features:{pl:["Walka, bossowie i rozwój postaci","Świat fantasy i zadania","Towarzysz, lis Bob"],en:["Combat, bosses and character progression","Fantasy world and quests","A fox companion named Bob"]}},
- {name:"Rift Arena",title:"RIFT<br>ARENA",file:"rift-arena",pl:"Arena FPS. Rywalizuj na opustoszałych mapach i rozwijaj swoje umiejętności w trybach treningowych.",en:"Arena FPS. Compete on abandoned maps and develop your skills in training modes.",features:{pl:["Deathmatch i Team Deathmatch","Trening oraz boty","Rozgrywka na arenach"],en:["Deathmatch and Team Deathmatch","Training and bots","Arena gameplay"]}}
 ];
 let lang="pl",selected=0,detailIndex=0;
 try{if(localStorage.getItem("nova-byte-language")==="en")lang="en"}catch{}
